@@ -1,6 +1,6 @@
 #include <iostream>
 #include <string.h>
-#include "matrizAdjacencia.hpp"
+#include "grafo.hpp"
 
 int main() {
 
@@ -8,7 +8,7 @@ int main() {
     
     std::cout<<"Qual o tamanho do Grafo?"<<std::endl;
     std::cin>> tamanhoGrafo;
-    matrizAdjacencia MatrizGrafo(tamanhoGrafo);
+    Grafo MatrizGrafo(tamanhoGrafo);
 
     int controle = 1;
     while(controle > 0){
@@ -18,6 +18,7 @@ int main() {
         std::cout<<"Digite 3 para DFS"<<std::endl;
         std::cout<<"Digite 4 para checar se ha caminho!"<<std::endl;
         std::cout<<"Digite 5 para checar conexividade!"<<std::endl;
+        std::cout<<"Digite 6 contar componentes conexos!"<<std::endl;
         std::cout<<"Digite 9 para sair"<<std::endl;
 
         int entrada;
@@ -77,6 +78,13 @@ int main() {
             }
             break;
         }
+        case 6:
+        {   
+            int tempo = 0;
+            std::cout<< MatrizGrafo.contaCC(tempo)<< " Componentes conexos"<<std::endl;
+            break;
+        }
+        
         case 9:
         {
             controle = -1;
